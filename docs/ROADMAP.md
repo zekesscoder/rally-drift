@@ -58,6 +58,25 @@
 - Файл настроек (экран, управление, звук), параметры машин из конфигов без перекомпиляции.
 - Звук, финальное меню, релизная статическая сборка, проверка на чистой машине.
 
+## Прогресс
+
+### 24.12.2026 — этап 0, почти закрыт
+- Git: репо zekesscoder/rally-drift, main; коммиты docs (14cb1f5), скелет CMake (8fbf6ad), окно+GL далее.
+- Тулчейн: MSYS2 ucrt64 (g++ 15.2, mingw32-make), CMake 4.3.1 через pacman; генератор Ninja (кэш CMake Tools).
+- CMake: guard build type, C++17 required + extensions OFF, -Werror -Wall -Wextra -Wpedantic,
+  SDL3::SDL3-static и OpenGL::GL через find_package CONFIG/REQUIRED, PRIVATE.
+- Окно: внешний while(running) + SDL_PollEvent, QUIT и Escape → running=false, единая очистка.
+- Fullscreen: exclusive, режим = [0] списка SDL_GetFullscreenDisplayModes (макс. разрешение+частота,
+  осознанный временный выбор); проверки массивов двух уровней (nullptr + терминатор), free по scope использования.
+- GL: атрибуты 3.3 core до окна, SDL_GL_CreateContext + MakeCurrent, swap interval 1,
+  glClearColor красный один раз, glClear+SwapWindow в цикле, DestroyContext до DestroyWindow.
+- Эксперимент: до появления отрисовки fullscreen выглядел как чёрный экран с белой рамкой 1280x720
+  по центру (неинициализированное содержимое окна); с glClear+swap — полноценный красный fullscreen, рамка исчезла.
+- Открыто на следующую сессию: matching fullscreen-режима с текущим десктопным (искать элемент списка
+  по полям SDL_DisplayMode, не кормить копию current mode); проверка nullptr у SDL_GL_CreateContext;
+  логи bool-результатов MakeCurrent/SetSwapInterval/SetWindowFullscreen; glad (glad.dav1d.de, 3.3 core);
+  objdump -p exe | findstr "DLL Name" — без SDL3.dll; косметика (standart, устаревший комментарий про флаг).
+
 ## Правила процесса
 - Маленькие законченные куски, коммит на каждый, осмысленные сообщения.
 - Физика/математика — юнит-тесты; графика — визуальная проверка.
